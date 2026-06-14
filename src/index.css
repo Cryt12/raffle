@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #041226;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #041226;
+}
+
+:fullscreen aside,
+:fullscreen header {
+  display: none;
+}
+
+:fullscreen main {
+  margin-left: 0 !important;
+  padding: 2rem !important;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #f8cf55;
+}
+
+@layer components {
+  .broadcast-bg {
+    background:
+      linear-gradient(90deg, rgba(248, 207, 85, 0.05) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(248, 207, 85, 0.04) 1px, transparent 1px),
+      linear-gradient(135deg, #041226 0%, #071a34 52%, #102a4c 100%);
+    background-size:
+      72px 72px,
+      72px 72px,
+      cover;
+  }
+
+  .panel {
+    @apply rounded-md border border-gold-400/20 bg-navy-900/70 shadow-panel backdrop-blur-xl;
+  }
+
+  .gold-button {
+    @apply inline-flex min-h-12 items-center gap-2 rounded-md border border-gold-300/80 bg-gold-400 px-5 py-3 text-base font-black text-navy-950 shadow-glow transition hover:-translate-y-0.5 hover:bg-gold-300 active:translate-y-0;
+  }
+
+  .ghost-button {
+    @apply inline-flex min-h-12 items-center gap-2 rounded-md border border-gold-400/30 bg-white/5 px-5 py-3 text-base font-black text-slate-100 transition hover:-translate-y-0.5 hover:border-gold-400/60 hover:bg-gold-400/10 hover:text-gold-300 active:translate-y-0;
+  }
+
+  .icon-button {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-200 transition hover:border-gold-400/60 hover:bg-gold-400/10 hover:text-gold-300;
+  }
+
+  .led-font {
+    font-family:
+      "Roboto Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    text-shadow:
+      0 0 12px rgba(248, 207, 85, 0.35),
+      0 0 26px rgba(83, 214, 199, 0.12);
+  }
+
+  .winner-spotlight {
+    position: absolute;
+    inset: -35%;
+    background:
+      radial-gradient(circle at 50% 14%, rgba(248, 207, 85, 0.2), transparent 26%),
+      linear-gradient(140deg, rgba(83, 214, 199, 0.12), transparent 38%),
+      linear-gradient(220deg, rgba(255, 155, 143, 0.12), transparent 42%);
+    pointer-events: none;
+  }
+
+  .setting-row {
+    @apply rounded-md border border-white/10 bg-white/5 p-4;
+  }
+
+  .setting-row > span {
+    @apply mb-4 flex items-center justify-between gap-4;
+  }
+
+  .setting-title {
+    @apply block text-base font-black text-slate-100;
+  }
+
+  .setting-value {
+    @apply block shrink-0 font-mono text-sm font-bold text-gold-300;
+  }
+
+  .toggle-button {
+    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-md border border-white/10 bg-white/5 px-4 py-3 text-sm font-black text-slate-300 transition hover:border-gold-400/40 hover:text-gold-300;
+  }
+
+  .toggle-active {
+    @apply border-gold-400/70 bg-gold-400/15 text-gold-300 shadow-glow;
+  }
+}
